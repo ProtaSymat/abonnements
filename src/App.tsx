@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
+import { Analytics } from '@vercel/analytics/react'
 import { type State, type Sub, colorOf, isActive, monthly, readHash, today, writeHash } from './model'
 import { type Period, type Slice, Pie } from './Pie'
 import { AccountPill, ThemeToggle } from './Top'
@@ -126,6 +127,7 @@ export default function App() {
           mathysgirault.fr
         </a>
       </footer>
+      <Analytics />
     </main>
   )
 }
