@@ -51,7 +51,7 @@ export function Upcoming({ subs, now }: { subs: Sub[]; now: string }) {
         <div key={date} className="month">
           <div className="month-head">
             <span>
-              {fmtIn(daysBetween(now, date))} <small>· {fmtShort(date)}</small>
+              {fmtIn(daysBetween(now, date))} <small>({fmtShort(date)})</small>
             </span>
             <span>{fmtEUR(ps.reduce((t, p) => t + p.amount, 0))}</span>
           </div>

@@ -181,7 +181,7 @@ export function Pie({
                 <span className="circle-label circle-name">{focused.label}</span>
                 <span className="circle-amount">{fmtEUR(focused.value * factor)}</span>
                 <span className="circle-sub">
-                  par {period} · {Math.round((focused.value / sum) * 100)} %
+                  par {period} ({Math.round((focused.value / sum) * 100)} %)
                 </span>
               </>
             ) : (

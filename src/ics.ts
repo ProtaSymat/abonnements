@@ -99,7 +99,7 @@ export function buildICS(subs: Sub[], now = today()): string {
         `DTSTART;VALUE=DATE:${compact(start)}`,
         `DTEND;VALUE=DATE:${compact(addDays(start, 1))}`,
         `RRULE:${rrule(sub, end ? addDays(end, -1) : undefined)}`,
-        `SUMMARY:${escape(`${sub.n} · ${amount}`)}`,
+        `SUMMARY:${escape(`${sub.n} : ${amount}`)}`,
         `DESCRIPTION:${escape(`Prélèvement ${sub.n} : ${amount}`)}`,
         'TRANSP:TRANSPARENT',
         'BEGIN:VALARM',

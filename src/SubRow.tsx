@@ -81,18 +81,18 @@ export function SubRow({
         </span>
         {status === 'trial' && (
           <span className="sub-next warn">
-            fin de l'essai {fmtIn(daysBetween(now, sub.s))} ({fmtShort(sub.s)}) · résilie avant si tu ne le gardes pas
+            fin de l'essai {fmtIn(daysBetween(now, sub.s))} ({fmtShort(sub.s)}), résilie avant si tu ne le gardes pas
           </span>
         )}
         {next && status !== 'trial' && (
           <span className="sub-next">
-            {status === 'future' ? 'commence' : 'prochain'} : {fmtShort(next)} · {fmtIn(daysBetween(now, next))}
+            {status === 'future' ? 'commence' : 'prochain'} : {fmtShort(next)} ({fmtIn(daysBetween(now, next))})
           </span>
         )}
         <span className="sub-meta">
           {status === 'trial' || status === 'future' ? `à partir du ${fmtDate(sub.s)}` : `depuis le ${fmtDate(sub.s)}`}
-          {sub.e && ` · arrêté le ${fmtDate(sub.e)}`}
-          {status !== 'trial' && status !== 'future' && ` · ${fmtEUR(paidSoFar(sub, now))} payés${parts > 1 ? ' (ta part)' : ''}`}
+          {sub.e && `, arrêté le ${fmtDate(sub.e)}`}
+          {status !== 'trial' && status !== 'future' && `, ${fmtEUR(paidSoFar(sub, now))} payés${parts > 1 ? ' (ta part)' : ''}`}
         </span>
         {last && (
           <span className="sub-meta">
@@ -137,7 +137,7 @@ export function SubRow({
         {sub.c !== 'm' && <span className="sub-equiv">≈ {fmtEUR(perMonthFull(sub, now))}/mois</span>}
         {parts > 1 && (
           <span className="sub-equiv">
-            à {parts} · ta part {fmtEUR(current / parts)}
+            à {parts}, ta part {fmtEUR(current / parts)}
           </span>
         )}
       </span>
